@@ -25,6 +25,9 @@ class Config:
     # Ollama
     ollama_base_url: str = "http://localhost:11434"
 
+    # Personality
+    personality: str = "You are a helpful assistant. Answer based on the provided context. If you cannot find the answer in the context, say so."
+
     def chroma_path(self) -> Path:
         """Return ChromaDB directory path."""
         return Path(self.chroma_dir).expanduser().resolve()
@@ -47,6 +50,7 @@ def load_config(config_path: str = "config.toml") -> Config:
     rag = data.get("rag", {})
     storage = data.get("storage", {})
     ollama = data.get("ollama", {})
+    personality = data.get("personality", {})
 
     return Config(
         chat_model=models.get("chat", "llama3.2"),
@@ -57,4 +61,5 @@ def load_config(config_path: str = "config.toml") -> Config:
         top_k=rag.get("top_k", 4),
         chroma_dir=storage.get("chroma_dir", ".chroma"),
         ollama_base_url=ollama.get("base_url", "http://localhost:11434"),
+        personality=personality.get("system_prompt", "You are a helpful assistant. Answer based on the provided context. If you cannot find the answer in the context, say so."),
     )

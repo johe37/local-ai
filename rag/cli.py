@@ -17,6 +17,20 @@ from .retriever import retrieve, list_collections
 console = Console()
 
 
+def build_system_prompt(personality: str, context: str) -> str:
+    """Build system prompt with personality and context.
+
+    Args:
+        personality: The AI's personality/system prompt
+        context: Retrieved context or empty string
+
+    Returns:
+        Complete system prompt string
+    """
+    prompt = personality.rstrip() + "\n\nContext:\n"
+    return prompt + (context if context else "(No context available)")
+
+
 @click.group()
 @click.pass_context
 def main(ctx):
@@ -145,17 +159,7 @@ def query(
             context = "\n\n".join(chunks)
 
         # Build system prompt
-        system_prompt = (
-            "You are a helpful assistant. "
-            "Answer based on the provided context. "
-            "If you cannot find the answer in the context, say so.\n\n"
-            "Context:\n"
-        )
-
-        if context:
-            system_prompt += context
-        else:
-            system_prompt += "(No context available)"
+        system_prompt = build_system_prompt(config.personality, context)
 
         messages = [
             {"role": "system", "content": system_prompt},

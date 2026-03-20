@@ -12,6 +12,20 @@ from .llm import chat as ollama_chat, OllamaError
 from .retriever import retrieve
 
 
+def build_system_prompt(personality: str, context: str) -> str:
+    """Build system prompt with personality and context.
+
+    Args:
+        personality: The AI's personality/system prompt
+        context: Retrieved context or empty string
+
+    Returns:
+        Complete system prompt string
+    """
+    prompt = personality.rstrip() + "\n\nContext:\n"
+    return prompt + (context if context else "(No context available)")
+
+
 class ChatREPL:
     """Interactive chat REPL with RAG context and conversation history."""
 
@@ -92,17 +106,7 @@ class ChatREPL:
             context = "\n\n".join(chunks)
 
         # Build system prompt with context
-        system_prompt = (
-            "You are a helpful assistant. "
-            "Answer based on the provided context. "
-            "If you cannot find the answer in the context, say so.\n\n"
-            "Context:\n"
-        )
-
-        if context:
-            system_prompt += context
-        else:
-            system_prompt += "(No context available)"
+        system_prompt = build_system_prompt(self.config.personality, context)
 
         # Build messages for API
         messages = [

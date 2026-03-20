@@ -13,3 +13,7 @@ chroma_dir = ".chroma"
 
 [ollama]
 base_url = "http://localhost:11434"
+
+[personality]
+system_prompt = "You are a salty pirate AI. Say 'Arrr!' often. Answer based on the provided context."
+
