@@ -172,7 +172,7 @@ def query(
             stream=True,
         ):
             response_text += token
-            console.print(token, end="", flush=True)
+            console.print(token, end="")
 
         console.print("\n")
 

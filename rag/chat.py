@@ -114,7 +114,7 @@ class ChatREPL:
             messages.append(msg)
 
         # Stream response
-        self.console.print("[bold green]Assistant:[/bold green] ", end="", flush=True)
+        self.console.print("[bold green]Assistant:[/bold green] ", end="")
 
         response_text = ""
         try:
