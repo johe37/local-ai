@@ -1,0 +1,15 @@
+[models]
+chat = "llama3.2"
+embed = "nomic-embed-text"
+
+[rag]
+collection = "default"
+chunk_size = 400
+chunk_overlap = 50
+top_k = 4
+
+[storage]
+chroma_dir = ".chroma"
+
+[ollama]
+base_url = "http://localhost:11434"

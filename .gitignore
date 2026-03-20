@@ -1,0 +1,6 @@
+.venv/
+.chroma/
+__pycache__/
+*.pyc
+*.egg-info/
+.DS_Store
