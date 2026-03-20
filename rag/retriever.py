@@ -49,6 +49,21 @@ def retrieve(
     return documents, metadatas
 
 
+def ensure_collection_exists(config: Config) -> None:
+    """Ensure the configured collection exists, creating it if needed.
+
+    Args:
+        config: Config object
+    """
+    db = chromadb.PersistentClient(path=str(config.chroma_path()))
+
+    try:
+        db.get_collection(name=config.collection)
+    except ValueError:
+        # Collection doesn't exist, create it
+        db.create_collection(name=config.collection)
+
+
 def list_collections(config: Config) -> list[dict]:
     """List all collections and document counts.
 

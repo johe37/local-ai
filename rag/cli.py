@@ -11,7 +11,7 @@ from .config import Config, load_config
 from .chat import ChatREPL
 from .ingest import ingest_directory, ingest_file
 from .llm import OllamaError
-from .retriever import retrieve, list_collections
+from .retriever import retrieve, list_collections, ensure_collection_exists
 
 
 console = Console()
@@ -37,6 +37,7 @@ def main(ctx):
     """Local RAG CLI over Markdown Files."""
     ctx.ensure_object(dict)
     ctx.obj["config"] = load_config()
+    ensure_collection_exists(ctx.obj["config"])
 
 
 @main.command()
