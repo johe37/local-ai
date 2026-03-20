@@ -31,8 +31,8 @@ def retrieve(
 
     try:
         collection = db.get_collection(name=config.collection)
-    except ValueError:
-        # Collection doesn't exist
+    except (ValueError, Exception):
+        # Collection doesn't exist or other error
         return [], []
 
     results = collection.query(
@@ -58,10 +58,9 @@ def ensure_collection_exists(config: Config) -> None:
     try:
         db = chromadb.PersistentClient(path=str(config.chroma_path()))
 
-        try:
-            db.get_collection(name=config.collection)
-        except ValueError:
-            # Collection doesn't exist, create it
+        # Check if collection exists, if not create it
+        collections = {col.name for col in db.list_collections()}
+        if config.collection not in collections:
             db.create_collection(name=config.collection)
     except Exception:
         # Silently ignore any errors - collection creation is optional
