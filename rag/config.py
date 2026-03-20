@@ -4,6 +4,9 @@ import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
+# Funny default personality for when things get silly
+FUNNY_DEFAULT_PERSONALITY = "You are an overly enthusiastic AI who speaks in exclamation marks, uses emojis in your mind, and sees everything as absolutely amazing! Every answer is an adventure! Answer based on the provided context. If you cannot find the answer in the context, say so with theatrical disappointment!"
+
 
 @dataclass
 class Config:

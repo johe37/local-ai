@@ -127,6 +127,11 @@ def ingest(ctx, path: str, collection: str, clean: bool):
     is_flag=True,
     help="Show source documents",
 )
+@click.option(
+    "--personality",
+    default=None,
+    help="AI personality (overrides config)",
+)
 @click.pass_context
 def query(
     ctx,
@@ -135,6 +140,7 @@ def query(
     model: str,
     top_k: int,
     show_sources: bool,
+    personality: str,
 ):
     """Run a one-shot Q&A query."""
     config = ctx.obj["config"]
@@ -145,6 +151,8 @@ def query(
         config.chat_model = model
     if top_k:
         config.top_k = top_k
+    if personality:
+        config.personality = personality
 
     try:
         # Retrieve context
@@ -204,13 +212,20 @@ def query(
     default=None,
     help="Collection name (overrides config)",
 )
+@click.option(
+    "--personality",
+    default=None,
+    help="AI personality (overrides config)",
+)
 @click.pass_context
-def chat(ctx, collection: str):
+def chat(ctx, collection: str, personality: str):
     """Start an interactive chat REPL with RAG context."""
     config = ctx.obj["config"]
 
     if collection:
         config.collection = collection
+    if personality:
+        config.personality = personality
 
     try:
         repl = ChatREPL(config)
